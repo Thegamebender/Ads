@@ -1,0 +1,447 @@
+﻿
+
+body {
+  background: linear-gradient(135deg, #2b2a2a 0%, #141414 90%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8+B8AAqUBgX+NZZsAAAAASUVORK5CYII=");
+  opacity: 0.08; /* adjust noise strength */
+  pointer-events: none;
+}
+
+
+.oswald {
+  font-family: "Oswald", sans-serif;
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 77px;
+  font-style: normal;   
+  background-image: linear-gradient(135deg, #ffffff 0%, #e8e6e6 90%, #e8e6e6 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 4.50rem;
+    }   
+
+.textctrl {
+  margin-left: 620px;
+  text-align: justify;  
+  max-width: 850px; 
+  margin-top: 100px;
+}
+.badge {
+  background-color: #403f3f;
+  color: white !important;
+  padding: 4px 8px;
+  text-align: center;
+  border-radius: 25px; 
+}
+.textctrl2 {    
+  margin-left: 830px;
+  text-align: justify;  
+  max-width: 250px; 
+  margin-top: -250px;
+}   
+
+.oswald2 {
+  font-family: "Oswald", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  color: #bfbfbf;
+  font-size: 20px;
+    } 
+    
+.imgcontrol {
+    position: absolute;
+    margin-top: -100px;
+    width: 60px;
+    height: 60px;
+}
+.txtctrl {
+    font-size: 30px;
+    margin-top: -95px;
+    margin-left: 63px;
+}
+.txtctrl2 {
+    font-size: 25px;
+    margin-top: 225px;
+    margin-left: 565px;
+    max-width: 900px;
+    text-align: justify;
+}
+
+
+.roboto {
+  font-family: "Roboto", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  color: #bfbfbf;
+  font-size: 27px;
+}
+.roboto2 {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  color: black;
+  font-size: 17px;  
+}   
+      .button { 
+          position: absolute;
+        padding: 10px 20px;
+        border-radius: 30px; 
+        cursor: pointer;    
+      }
+      .button:hover {
+        transition: all 0.3s ease;
+        box-shadow: 0px 10px 15px rgba(0,0,0,0.9);
+        background-color: #bababa;   
+      }
+      .btn { 
+          position: absolute;
+        padding: 10px 20px;
+        color: black;
+        background-color: black;
+        border-radius: 30px; 
+        cursor: pointer;    
+      }
+      .btn:hover {
+        transition: all 0.3s ease;
+        box-shadow: 0px 10px 15px rgba(0,0,0,0.9);
+        background-color: #1a1a1a;   
+      }
+.button1 {
+    margin-top: 20px;
+    margin-left: 870px;
+}
+.button2 {
+    position: absolute;
+    margin-top: 20px;
+    margin-left: 980px;
+}
+.roboto3 {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  color: white;
+  font-size: 17px;  
+}
+.imgctrl {
+    margin-top: 200px;
+    margin-left: 340px;
+    border-radius: 20px;
+    width: 1200px;
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(200px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+.block {
+    animation: appear linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+}
+.text {
+    position: absolute;
+    font-size: 25px;
+    margin-top: 50px;
+    margin-left: 495px;
+}
+.card1 {
+  background: linear-gradient(135deg, #000000 0%, #ffffff 100%);
+  border-radius: 30px;
+  border: 2px solid #000;
+  margin-top: 150px;
+  max-width: 430px;
+  height: 180px;
+  margin-left: 250px;
+}
+.text2 {
+    color: #ffffff;
+    position: absolute;
+    font-size: 20px;
+    margin-top: -10px;
+    letter-spacing: 1px;
+    margin-left: 17px;
+    text-align: justify;
+    max-width: 400px;
+}
+.card2 {
+  background: linear-gradient(135deg, #ffffff 0%, #000000 100%);
+  border-radius: 30px;
+  border: 2px solid #000;
+  margin-top: -180px;
+  max-width: 430px;
+  height: 180px;
+  margin-left: 700px;
+}
+.text3 {
+    color: #ffffff;
+    position: absolute;
+    font-size: 20px;
+    margin-top: -10px;
+    letter-spacing: 1px;
+    margin-left: 25px;
+    text-align: justify;
+    max-width: 400px;
+}
+.card3 {
+  background: linear-gradient(35deg, #000000 0%, #ffffff 100%);
+  border-radius: 30px;
+  border: 2px solid #000;
+  margin-top: -180px;
+  max-width: 430px;
+  height: 180px;
+  margin-left: 1150px;
+}
+.tet {
+    color: #ffffff;
+    position: absolute;
+    font-size: 20px;
+    margin-top: -10px;
+    letter-spacing: 1px;
+    margin-left: 25px;
+    text-align: justify;
+    max-width: 400px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(300px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+.block2 {
+    animation: appear linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(250px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+.block3 {
+    animation: appear linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+}
+.heads {
+    margin-top: 250px;
+    font-size: 50px;
+    letter-spacing: 1px;
+    margin-left: 720px;
+}
+.images {
+    margin-left: 280px;
+    margin-top: 100px;
+    width: 1300px;
+    height: 700px;
+    border-radius: 30px;
+}
+.sidebar-left,
+.sidebar-right {
+  position: fixed;
+  top: 45%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 999;
+}
+
+.sidebar-left {
+  left: 20px;
+}
+
+.sidebar-right {
+  right: 20px;
+}
+
+.ad-card {
+  position: relative;
+  width: 220px;
+  background: #1c1c1c;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  font-family: "Roboto", sans-serif;
+  color: #fff;
+}
+
+.ad-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #dddddd;
+  color: black;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 12px;
+  box-shadow: 0 0 6px rgba(255,255,255,0.5);
+  pointer-events: none;
+}
+
+
+
+.ad-card button {
+  background: linear-gradient(135deg, #000000, #ffffff);
+  color: black;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 8px 0;
+}
+
+
+.ad-card button:hover {
+  background: linear-gradient(135deg, #ffffff, #000000);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 0 6px #fff, 0 0 12px #aaa;
+}
+
+.ad-card .ad-btn:focus {
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.06), 0 4px 12px rgba(0,0,0,0.35);
+}
+
+.tt {
+    position: absolute;
+    font-family: "Roboto", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    color: #bfbfbf;
+    font-size: 27px;  
+    margin-left: 475px;
+    margin-top: -800px;
+}
+.Endline {
+    position: absolute;
+    color: #454545;
+    border-top: solid;
+    margin-left: -20px; 
+    margin-top: 170px;
+    width: 1875px;
+    border-width: 1px;
+}
+.ad-card img {
+  width: 100%;
+  display: block;
+}
+.tt2 {
+    position: absolute;
+    font-family: "Roboto", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    color: #e0e0e0;
+    font-size: 27px;  
+    margin-left: 470px;
+    margin-top: 75px;
+}
+.imcontrol {
+    position: absolute;
+    margin-top: 1020px;
+    margin-left: -1450px;
+    width: 40px;
+    height: 40px;
+}
+.privacy {
+    margin-left: 1230px;
+    margin-top: 220px;
+    font-size: 20px;
+    max-width: 50px;
+    color: #595959;
+    transition: all 0.5s ease;
+}
+.privacy:hover {
+    cursor: pointer;
+    color: #ffffff;
+}
+
+.terms {
+    margin-left: 1350px;
+    margin-top: -42px;
+    max-width: 50px;
+    font-size: 20px;
+    color: #595959;
+    transition: all 0.5s ease;
+}
+.terms:hover {
+    cursor: pointer;
+    color: #ffffff;
+}
+
+.support {
+    margin-left: 1450px;
+    margin-top: -43px;
+    max-width: 50px;
+    font-size: 20px;
+    color: #595959;
+    transition: all 0.5s ease;
+}
+.support:hover {
+    cursor: pointer;
+    color: #ffffff;
+}
+.rights {
+    margin-left: 1550px;
+    margin-top: -40px;
+    font-size: 17px;
+    color: #595959;
+}
+.space {
+    margin-left: 1550px;
+    margin-top: 50px;
+    font-size: 17px;
+    color: #595959;
+}
+.privacy-section {
+  background: #1c1c1c;
+  color: #bfbfbf;
+  padding: 30px;
+  margin: 60px auto;
+  max-width: 900px;
+  border-radius: 16px;
+  box-shadow: 0 0 10px rgba(255,255,255,0.1);
+  font-family: "Roboto", sans-serif;
+}
+
+.privacy-section h2 {
+  color: #ffffff;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.privacy-section p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+

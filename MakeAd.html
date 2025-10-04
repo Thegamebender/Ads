@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="AdMaker.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Oswald:wght@300;500&display=swap" rel="stylesheet">
+  <title>AdSpace | Ad Design</title>
+</head>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Roboto", sans-serif;
+  background: linear-gradient(135deg, #2b2a2a, #141414);
+  color: #e0e0e0;
+}
+.admaker-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px;
+  background: rgba(28,28,28,0.9);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+h1, h2 {
+  font-family: "Oswald", sans-serif;
+  text-align: center;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #fff, #aaa);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+label { font-weight: bold; }
+input, textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+}
+textarea { resize: vertical; }
+.ad-preview {
+  margin-top: 30px;
+  padding: 20px;
+  background: #1e1e1e;
+  border-radius: 16px;
+  text-align: center;
+}
+.ad-card {
+  padding: 20px;
+  background: #2a2a2a;
+  border-radius: 16px;
+  position: relative;
+}
+.sponsored {
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  background: #ff9900;
+  color: black;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.ad-card h3 { margin: 10px 0; }
+.ad-card p {
+  margin: 10px 0;
+  font-size: 0.95rem;
+  color: #cfcfcf;
+}
+.ad-card img {
+  max-width: 100%;
+  margin-top: 15px;
+  border-radius: 12px;
+}
+.ad-card button {
+  margin-top: 15px;
+  background: linear-gradient(135deg, #000, #fff);
+  color: black;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.ad-card button:hover {
+  background: linear-gradient(135deg, #fff, #000);
+  color: white;
+}
+#finishBtn {
+  margin-top: 20px;
+  background: linear-gradient(135deg, #00ff88, #008844);
+  color: black;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+#finishBtn:disabled {
+  background: #555;
+  color: #aaa;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+</style>
+<body>
+  <div class="admaker-container">
+    <h1 class="oswald">Create Your Ad For Absolutely Free!</h1>
+    <p class="roboto intro">Fill out the details below and preview your advertisement instantly.</p>
+
+    <form id="adForm" class="roboto">
+      <label for="headline">Ad Headline</label>
+      <input type="text" id="headline" placeholder="Enter headline..." required>
+
+      <label for="description">Description</label>
+      <textarea id="description" placeholder="Enter a short description..." required></textarea>
+
+      <label for="image">Upload Image</label>
+      <input class="button" type="file" id="image" accept="image/*">
+
+      <label for="buttonText">Button Text</label>
+      <input type="text" id="buttonText" placeholder="e.g. Shop Now">
+
+      <label for="buttonLink">Shop Link</label>
+      <input type="url" id="buttonLink" placeholder="https://example.com">
+    </form>
+
+    <h2 class="oswald">Ad Preview</h2>
+    <div id="adPreview" class="ad-preview">
+      <div class="ad-card">
+        <span class="sponsored">Sponsored</span>
+        <h3 id="previewHeadline">Your Headline Here</h3>
+        <p id="previewDescription">Your description will appear here.</p>
+        <img id="previewImage" src="" alt="" style="display:none;">
+        <button id="previewButton" style="display:none;">Button</button>
+      </div>
+    </div>
+
+    <button id="finishBtn" onclick="finishAd()" disabled>Finish Ad</button>
+  </div>
+
+<script>
+const headlineInput = document.getElementById('headline');
+const descriptionInput = document.getElementById('description');
+const imageInput = document.getElementById('image');
+const buttonTextInput = document.getElementById('buttonText');
+const buttonLinkInput = document.getElementById('buttonLink');
+const finishBtn = document.getElementById('finishBtn');
+
+const previewHeadline = document.getElementById('previewHeadline');
+const previewDescription = document.getElementById('previewDescription');
+const previewImage = document.getElementById('previewImage');
+const previewButton = document.getElementById('previewButton');
+
+headlineInput.addEventListener('input', () => {
+  previewHeadline.textContent = headlineInput.value || "Your Headline Here";
+  checkForm();
+});
+descriptionInput.addEventListener('input', () => {
+  previewDescription.textContent = descriptionInput.value || "Your description will appear here.";
+  checkForm();
+});
+buttonTextInput.addEventListener('input', () => {
+  if (buttonTextInput.value.trim()) {
+    previewButton.style.display = "inline-block";
+    previewButton.textContent = buttonTextInput.value;
+  } else {
+    previewButton.style.display = "none";
+  }
+  checkForm();
+});
+buttonLinkInput.addEventListener('input', () => {
+  if (buttonLinkInput.value.trim()) {
+    previewButton.onclick = () => window.open(buttonLinkInput.value, "_blank");
+  } else {
+    previewButton.onclick = null;
+  }
+  checkForm();
+});
+imageInput.addEventListener('change', () => {
+  const file = imageInput.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      previewImage.src = e.target.result;
+      previewImage.style.display = "block";
+      checkForm();
+    };
+    reader.readAsDataURL(file);
+  } else {
+    previewImage.src = "";
+    previewImage.style.display = "none";
+    checkForm();
+  }
+});
+
+function checkForm() {
+  if (
+    headlineInput.value.trim() &&
+    descriptionInput.value.trim() &&
+    previewImage.src &&
+    buttonTextInput.value.trim() &&
+    buttonLinkInput.value.trim()
+  ) {
+    finishBtn.disabled = false;
+  } else {
+    finishBtn.disabled = true;
+  }
+}
+
+function finishAd() {
+  if (finishBtn.disabled) return;
+
+  let ad = {
+    headline: headlineInput.value,
+    description: descriptionInput.value,
+    image: previewImage.src,
+    buttonText: buttonTextInput.value,
+    buttonLink: buttonLinkInput.value
+  };
+
+  let ads = JSON.parse(localStorage.getItem("ads"));
+  if (!ads || ads.length === 0) {
+    ads = [
+      { headline: "Sole Rebels", description: "Handmade shoes, sustainable style.", image: "sole-rebels.jpg", buttonText: "Shop Now", buttonLink: "https://www.solerebels.com" },
+      { headline: "Fxtec", description: "Smartphones with real keyboards.", image: "fxtec.jpg", buttonText: "Discover", buttonLink: "https://www.fxtec.com" },
+      { headline: "Devoción Coffee", description: "Fresh Colombian coffee, direct trade.", image: "devocion.jpg", buttonText: "Order Now", buttonLink: "https://www.devocion.com" },
+      { headline: "Rogue Fitness", description: "Premium strength & conditioning gear.", image: "rogue-fitness.jpg", buttonText: "Shop Gear", buttonLink: "https://www.roguefitness.com" }
+    ];
+  }
+
+  ads.push(ad);
+  if (ads.length > 4) ads.shift();
+
+  localStorage.setItem("ads", JSON.stringify(ads));
+  window.location.href = "main.html";
+}
+</script>
+</body>
+</html>
